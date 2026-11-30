@@ -474,6 +474,7 @@ section:last-of-type{border-bottom:0}
 .foot-brand{display:flex;flex-direction:column;gap:.25rem}
 .foot-brand .wordmark{font-size:1.24rem;font-weight:600;letter-spacing:-.022em;color:var(--on-dark)}
 .foot-cred{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-muted)}
+.foot-eho{display:inline-flex;align-items:center;gap:.45em}.foot-eho .eho-mark{flex:none}
 .foot-nav{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;list-style:none;margin:0;padding:0}
 .foot-nav a{
   color:var(--on-dark);text-decoration:none;
