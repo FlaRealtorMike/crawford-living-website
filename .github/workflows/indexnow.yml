@@ -1,7 +1,10 @@
-# Tells Bing and other IndexNow search engines about the site's pages.
+# Tells Bing and other IndexNow search engines about pages that CHANGED.
 # Runs on every push to main, but waits for the GitHub Pages deploy to finish first,
 # so the pages are live when pinged.
-# Can also be run by hand: GitHub > Actions > IndexNow ping > Run workflow.
+# A push sends only the sitemap pages whose .html files changed in that push (Bing asks
+# for changed URLs only; resending all ~60 pages on every push, Oct-Dec 2026, made
+# ~2,300 submissions for 16 indexed pages). Pushes that change no listed page send nothing.
+# Run by hand (GitHub > Actions > IndexNow ping > Run workflow) to send every sitemap URL once.
 name: IndexNow ping
 
 on:
@@ -20,6 +23,10 @@ jobs:
       HOST: crawfordliving.com
       KEY: 7b87339a695d90ffe81df5a3e8266759
     steps:
+      - name: Check out the site with history (to see which pages changed)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Wait for the GitHub Pages deploy of this commit to finish
         id: wait
         if: github.event_name == 'push'
@@ -38,13 +45,32 @@ jobs:
             sleep 15
           done
           echo "Timed out waiting for Pages deploy"; exit 1
-      - name: Send every sitemap URL to IndexNow
+      - name: Work out which pages to send
+        id: urls
         if: steps.wait.outputs.skip != 'true'
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
           curl -fsS "https://$HOST/sitemap.xml" -o sitemap.xml
-          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's/<loc>//' -e 's/<\/loc>//' > urls.txt
+          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's/<loc>//' -e 's/<\/loc>//' | sort -u > sitemap-urls.txt
+          if [ "$EVENT" = "workflow_dispatch" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "Manual run or unknown previous commit: sending every sitemap URL"
+            cp sitemap-urls.txt urls.txt
+          else
+            git diff --name-only --diff-filter=AMR "$BEFORE" "$GITHUB_SHA" -- '*.html' \
+              | sed -e 's#^index\.html$##' -e 's#/index\.html$#/#' -e "s#^#https://$HOST/#" \
+              | sort -u > changed-urls.txt
+            comm -12 changed-urls.txt sitemap-urls.txt > urls.txt
+          fi
           echo "URLs to submit:"; cat urls.txt
+          if [ -s urls.txt ]; then echo "send=true" >> "$GITHUB_OUTPUT"; else echo "No listed pages changed; nothing to send"; fi
+      - name: Send those URLs to IndexNow
+        if: steps.urls.outputs.send == 'true'
+        run: |
+          set -euo pipefail
           jq -n --arg host "$HOST" --arg key "$KEY" \
             --arg keyLocation "https://$HOST/$KEY.txt" \
             --rawfile urls urls.txt \
