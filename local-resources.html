@@ -36,7 +36,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/crawford.css">
+<style>
+.lr-list{max-width:44rem}
+.lr-item{border:1px solid #E6E6E1;background:#fff;padding:1.25rem 1.4rem;margin:0 0 1rem}
+.lr-name{font-size:1.25rem;margin:0 0 .25rem}
+.lr-what{margin:0 0 .9rem;color:#5E6470}
+.lr-facts{display:grid;grid-template-columns:11rem 1fr;gap:.45rem 1rem;margin:0}
+.lr-facts dt{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.02em;color:#5E6470;padding-top:.15rem}
+.lr-facts dd{margin:0}
+.lr-note{font-size:.9rem;color:#5E6470}
+@media (max-width:560px){.lr-facts{grid-template-columns:1fr}.lr-facts dd{margin-bottom:.4rem}}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://crawfordliving.com/local-resources.html#page", "name": "Local help for families settling an estate", "url": "https://crawfordliving.com/local-resources.html", "about": "Local services for families settling an estate in Central Florida", "publisher": {"@id": "https://crawfordliving.com/#brokerage"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "@id": "https://crawfordliving.com/local-resources.html#providers", "name": "Local providers for families settling an estate in Central Florida", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://crawfordliving.com/local-resources.html#big-robs-hauling", "item": {"@type": "LocalBusiness", "name": "Big Rob's Hauling LLC", "description": "Estate cleanouts and junk removal", "telephone": "+1-863-225-2147", "url": "https://bigrobshauling.com", "address": {"@type": "PostalAddress", "addressLocality": "Davenport", "addressRegion": "FL", "addressCountry": "US"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Orange County, Florida"}, {"@type": "AdministrativeArea", "name": "Seminole County, Florida"}, {"@type": "AdministrativeArea", "name": "Osceola County, Florida"}, {"@type": "AdministrativeArea", "name": "Lake County, Florida"}, {"@type": "AdministrativeArea", "name": "Volusia County, Florida"}]}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://crawfordliving.com/"}, {"@type": "ListItem", "position": 2, "name": "Local resources", "item": "https://crawfordliving.com/local-resources.html"}]}</script>
 </head>
 <body>
@@ -89,9 +101,28 @@
   <div class="shell">
 
     <section class="rail">
-      <p class="label">Local providers</p>
+      <p class="label">Estate cleanouts and junk removal</p>
+      <div class="lr-list">
+        <article class="lr-item" id="big-robs-hauling">
+          <h2 class="lr-name">Big Rob&rsquo;s Hauling LLC</h2>
+          <p class="lr-what">Estate cleanouts and junk removal, based in Davenport.</p>
+          <dl class="lr-facts">
+            <dt>Counties</dt><dd>Orange, Seminole, Osceola, Lake and Volusia</dd>
+            <dt>How it starts</dt><dd>An in-person walk-through of the house</dd>
+            <dt>How they charge</dt><dd>By volume, with added fees for stairs or extra labor</dd>
+            <dt>Notice</dt><dd>Usually one to three days</dd>
+            <dt>Family out of state?</dt><dd>Yes, they work with families who live elsewhere</dd>
+            <dt>Reach them</dt><dd><a href="tel:+18632252147">863-225-2147</a> &middot; <a href="https://bigrobshauling.com" rel="noopener">bigrobshauling.com</a></dd>
+          </dl>
+        </article>
+        <p class="lr-note">Details from the provider, December 2026. Before anything leaves the house, the estate&rsquo;s attorney can confirm who has authority over the belongings.</p>
+      </div>
+    </section>
+
+    <section class="rail">
+      <p class="label">More to come</p>
       <div>
-        <p>We&rsquo;re building a list of local grief support, funeral homes, estate sale and senior move companies, money managers and legal aid groups that help families after a loss. Each provider is added only after they ask to be listed, so this list grows over time.</p>
+        <p>We&rsquo;re adding grief support, funeral homes, estate sale and senior move companies, care managers, money managers and legal aid groups as each one asks to be listed.</p>
       </div>
     </section>
 
@@ -144,6 +175,7 @@
         <li><a href="/resources/">Resources</a></li>
         <li><a href="/videos.html">Video Guides</a></li>
         <li><a href="/probate.html">Probate &amp; Estates</a></li>
+        <li><a href="/local-resources.html">Local Resources</a></li>
         <li><a href="/about.html">About</a></li>
         <li><a href="/search.html">Search Homes</a></li>
         <li><a href="tel:+13214885542">321-488-5542</a></li>
