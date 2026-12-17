@@ -1,4 +1,4 @@
-/* Seller net proceeds math (2026-12-17). Plain functions, no page code, so the same file
+/* Seller net proceeds math, before commission (2026-12-17). Plain functions, no page code, so the same file
    runs on the page and in tests. Rates: Florida deed tax s. 201.02; title premium
    69O-186.003 F.A.C.; tax proration and early-payment discount s. 197.162; recording
    s. 28.24(13). Title company fees are typical figures by county, not quotes. */
@@ -54,7 +54,6 @@
     var premium = titlePremium(price);
     var title = i.titlePaidBy === 'buyer' ? 0 : i.titlePaidBy === 'split' ? premium / 2 : premium;
     var costs = {
-      commission: r2(price * num(i.commissionPct) / 100),
       deedTax: deedTax(price),
       title: title,
       closingFees: f[0] + f[1] + f[2] + f[3] + (loan ? 10 : 0),

@@ -197,3 +197,4 @@
 .np-consent{font-size:.82rem;line-height:1.5;color:var(--muted);margin:.8rem 0 0}
 #calculator{scroll-margin-top:5rem}
 .np-note p{margin:0;max-width:none;color:inherit;font-size:inherit}.np-note p+p{margin-top:.7rem}
+.np-out .np-comm{font-size:.98rem;line-height:1.5;color:#E9E2D6;margin:.6rem 0 .8rem;max-width:none}

@@ -20,12 +20,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seller Net Proceeds Calculator for Florida | Crawford Living</title>
-<meta name="description" content="Estimate what you keep from a Central Florida home sale: commission, the state deed tax, title insurance and closing fees, then your mortgage payoff, prorated taxes and credits.">
+<meta name="description" content="Estimate what you keep from a Central Florida home sale before commission: the state deed tax, title insurance and closing fees, then your mortgage payoff, prorated taxes and credits.">
 <link rel="canonical" href="https://crawfordliving.com/sell-net-proceeds.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crawford Living">
 <meta property="og:title" content="Seller Net Proceeds Calculator for Florida | Crawford Living">
-<meta property="og:description" content="Estimate what you keep from a Central Florida home sale: commission, the state deed tax, title insurance and closing fees, then your mortgage payoff, prorated taxes and credits.">
+<meta property="og:description" content="Estimate what you keep from a Central Florida home sale before commission: the state deed tax, title insurance and closing fees, then your mortgage payoff, prorated taxes and credits.">
 <meta property="og:url" content="https://crawfordliving.com/sell-net-proceeds.html">
 <meta property="og:image" content="https://crawfordliving.com/assets/net-proceeds-entry.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -114,7 +114,7 @@
     <div>
     <p class="g-crumb"><a href="sell.html">Selling</a> &nbsp;/&nbsp; What you&rsquo;ll walk away with</p>
     <h1>What you&rsquo;ll walk away with</h1>
-    <p class="g-lede">The sale price is the headline. This shows the number that reaches your bank account, using Florida&rsquo;s set rates and typical closing fees in your county.</p>
+    <p class="g-lede">The sale price is the headline. This shows what&rsquo;s left after the other costs, before commission, using Florida&rsquo;s set rates and typical closing fees in your county.</p>
     </div>
     <figure class="pv-ph"><img src="assets/net-proceeds-entry.webp" alt="The front entry of a white stucco Florida home at dusk, with a wood door, glass side panels and lit palms" width="1300" height="971" fetchpriority="high" decoding="async"></figure>
   </div>
@@ -126,9 +126,9 @@
       <h2 class="g-h">Tell us who the estimate is&nbsp;for.</h2>
       <p>Your name, phone and email open the calculator on this page. Then enter your price, county and mortgage balance to see:</p>
       <ul class="np-gets">
-        <li><strong>Your selling costs.</strong> Commission, the state deed tax, title insurance and closing fees, and getting the home ready.</li>
+        <li><strong>Your selling costs.</strong> The state deed tax, title insurance and closing fees, and getting the home ready.</li>
         <li><strong>What else comes out.</strong> Your mortgage payoff, prorated property taxes and any credits to the buyer.</li>
-        <li><strong>Your estimated net.</strong> What&rsquo;s left for you at closing.</li>
+        <li><strong>Your net before commission.</strong> What&rsquo;s left after those costs.</li>
       </ul>
       <p>Prefer to talk it through? Call or text <a href="tel:+13214885542">321-488-5542</a>.</p>
     </div>
@@ -168,7 +168,6 @@
         <div class="np-row"><label for="county">County<small>Sets the typical title company fees</small></label><div class="np-f np-s"><select id="county"><option value="Orange">Orange</option><option value="Seminole">Seminole</option><option value="Osceola">Osceola</option><option value="Lake">Lake</option><option value="Volusia">Volusia</option></select></div></div>
         <div class="np-row"><label for="closing">Closing date<small>A best guess is fine; it sets the property tax split</small></label><div class="np-f np-s"><input id="closing" type="date"></div></div>
         <p class="np-sub">Selling costs</p>
-        <div class="np-row"><label for="fee">Total commission<small>Whatever you agree to; every fee is negotiable</small></label><div class="np-f pct"><span class="u">%</span><input id="fee" inputmode="decimal" value="5"></div></div>
         <div class="np-row"><label for="titleby">Who pays for the owner&rsquo;s title policy<small>Set by the contract. In Orange, Seminole and Osceola the seller customarily pays</small></label><div class="np-f np-s"><select id="titleby"><option value="seller">Seller</option><option value="buyer">Buyer</option><option value="split">Split evenly</option></select></div></div>
         <div class="np-row"><label for="ready">Getting the home ready<small>Repairs, paint, cleaning, landscaping</small></label><div class="np-f"><span class="u">$</span><input id="ready" inputmode="decimal" value="0"></div></div>
         <p class="np-sub">Payoffs, taxes and credits</p>
@@ -190,13 +189,14 @@
         </div>
       </div>
       <div class="np-out">
-        <span class="g-kick">Your estimated net</span>
+        <span class="g-kick">Net before commission</span>
         <p class="np-big" id="net" aria-live="polite">$0</p>
+        <p class="np-comm">Commission depends on the services and marketing plan for your home. We&rsquo;ll show you the exact number on a quick call.</p>
         <p class="np-each" id="each"></p>
         <div id="lines"></div>
         <div class="np-note" id="note" hidden></div>
         <a class="g-btn" href="book.html">Book a call with Mike <span aria-hidden="true">&rarr;</span></a>
-        <p class="fine">Estimate only, not a guarantee or a closing statement. Title company fees are typical figures for the county, not a quote, and assume the seller pays them. Loan interest to the payoff date, special assessments and income taxes aren&rsquo;t included. Attorney and personal representative fees for an estate aren&rsquo;t shown either. Your title company provides the final figures.</p>
+        <p class="fine">Estimate only, not a guarantee or a closing statement. Commission isn&rsquo;t included. Title company fees are typical figures for the county, not a quote, and assume the seller pays them. Loan interest to the payoff date, special assessments and income taxes aren&rsquo;t included. Attorney and personal representative fees for an estate aren&rsquo;t shown either. Your title company provides the final figures.</p>
       </div>
     </div>
   </div>
@@ -258,12 +258,12 @@ function block(title,rows,total){
 function calc(){
  var as=$('assoc').checked,es=$('estate').checked;
  $('assoc-rows').classList.toggle('on',as);$('estate-rows').classList.toggle('on',es);
- var tax=v('tax'),r=clNet.netSheet({price:v('price'),county:$('county').value,closing:$('closing').value,commissionPct:v('fee'),titlePaidBy:$('titleby').value,ready:v('ready'),loan:v('loan'),tax:tax,lastBillYear:billYear,billPaid:$('paid').value,credits:v('credits'),estoppel:as?v('estoppel'):0,dues:as?v('dues'):0,holding:es?v('months')*v('hold'):0});
+ var tax=v('tax'),r=clNet.netSheet({price:v('price'),county:$('county').value,closing:$('closing').value,titlePaidBy:$('titleby').value,ready:v('ready'),loan:v('loan'),tax:tax,lastBillYear:billYear,billPaid:$('paid').value,credits:v('credits'),estoppel:as?v('estoppel'):0,dues:as?v('dues'):0,holding:es?v('months')*v('hold'):0});
  var c=r.costs,o=r.other;
  $('net').textContent=m(r.net);
- var h=v('heirs');$('each').textContent=es&&h>1?'About '+m(r.net/h)+' each, split '+h+' ways':'';
+ var h=v('heirs');$('each').textContent=es&&h>1?'About '+m(r.net/h)+' each before commission, split '+h+' ways':'';
  $('lines').innerHTML='<ul class="np-lines"><li><span>Sale price</span><b>'+m(r.price)+'</b></li></ul>'+
-  block('Selling costs',[['Commission',c.commission,1],['State deed tax',c.deedTax,1],['Owner\u2019s title policy',c.title,1],['Title company and recording fees',c.closingFees,1],['Association estoppel letter',c.estoppel],['Getting the home ready',c.ready,1],['Holding costs',c.holding]],r.totalCosts)+
+  block('Selling costs before commission',[['State deed tax',c.deedTax,1],['Owner\u2019s title policy',c.title,1],['Title company and recording fees',c.closingFees,1],['Association estoppel letter',c.estoppel],['Getting the home ready',c.ready,1],['Holding costs',c.holding]],r.totalCosts)+
   block('Payoffs, taxes and credits',[['Mortgage and loan payoff',o.loan,1],[o.taxProration<0?'Property tax credit from the buyer':'Prorated property taxes',o.taxProration,1],[billYear+' tax bill',o.priorTax],['Association dues owed',o.dues],['Credits to the buyer',o.credits,1]],r.totalOther);
  var n={date:'Enter a closing date to include property taxes.',tax:'Property taxes aren\u2019t included yet. Enter your yearly bill to add them.','prior-unknown':'If the '+billYear+' tax bill is still unpaid at closing, it comes out of your proceeds too: about '+m(tax)+'.','prior-late':'An unpaid '+billYear+' bill is past due from April 1 and adds interest. Your county tax collector has the exact amount, which isn\u2019t included here.'}[r.taxNote]||'';
  var y=$('closing').value.slice(0,4),h3=tax?clNet.homesteadNote($('closing').value,billYear,$('hs').value,es):'';
