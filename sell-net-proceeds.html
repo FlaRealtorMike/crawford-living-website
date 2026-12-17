@@ -130,6 +130,10 @@
         <li><strong>What else comes out.</strong> Your mortgage payoff, prorated property taxes and any credits to the buyer.</li>
         <li><strong>Your net before commission.</strong> What&rsquo;s left after those costs.</li>
       </ul>
+      <div class="np-skip">
+        <p><strong>Is this an inherited home?</strong> You don&rsquo;t need to register. The calculator opens with the inherited-home section on.</p>
+        <p><button class="g-btn ghost" type="button" id="estate-open">Open it for an inherited home</button></p>
+      </div>
       <p>Prefer to talk it through? Call or text <a href="tel:+13214885542">321-488-5542</a>.</p>
     </div>
     <div class="formbox" id="np-form">
@@ -250,7 +254,8 @@ function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+
 var now=new Date(),billYear=clNet.billYear(iso(now));
 $('closing').value=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()+60));
 $('paid-q').textContent='Has the '+billYear+' tax bill been paid?';
-if(/[?&]estate=1/.test(location.search))$('estate').checked=true;
+var inherited=/[?&]estate=1(&|$)/.test(location.search);
+if(inherited)$('estate').checked=true;
 
 function block(title,rows,total){
  return '<p class="np-h">'+title+'</p><ul class="np-lines">'+rows.filter(function(r){return r[1]||r[2]}).map(function(r){return '<li><span>'+r[0]+'</span><b>'+m(r[1])+'</b></li>'}).join('')+'<li class="t"><span>Total</span><b>'+m(total)+'</b></li></ul>';
@@ -284,7 +289,12 @@ function open(move){
 }
 window.clOpenCalculator=function(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}open(true)};
 var seen=0;try{seen=+localStorage.getItem(KEY)||0}catch(e){}
-if(Date.now()-seen<90*864e5)open(false);
+if(inherited||Date.now()-seen<90*864e5)open(false);
+/* Inherited homes skip registration (Mike, 2026-12-17). Nothing is stored; the address keeps it open on reload. */
+$('estate-open').addEventListener('click',function(){
+ $('estate').checked=true;calc();open(true);
+ try{history.replaceState(null,'','?estate=1')}catch(e){}
+});
 window.addEventListener('message',function(e){
  var f=$('np-form').querySelector('iframe');
  if(f&&e.source===f.contentWindow&&Array.isArray(e.data)&&e.data[0]==='set-sticky-contacts')window.clOpenCalculator();
