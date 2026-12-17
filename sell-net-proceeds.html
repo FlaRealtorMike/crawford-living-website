@@ -20,12 +20,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seller Net Proceeds Calculator for Florida | Crawford Living</title>
-<meta name="description" content="See what you will walk away with after selling a home in Central Florida: mortgage payoff, brokerage fees, doc stamps, title insurance and, for an inherited home, holding costs and each heir’s share.">
+<meta name="description" content="Estimate what you keep from a Central Florida home sale: commission, the state deed tax, title insurance and closing fees, then your mortgage payoff, prorated taxes and credits.">
 <link rel="canonical" href="https://crawfordliving.com/sell-net-proceeds.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crawford Living">
 <meta property="og:title" content="Seller Net Proceeds Calculator for Florida | Crawford Living">
-<meta property="og:description" content="See what you will walk away with after selling a home in Central Florida: mortgage payoff, brokerage fees, doc stamps, title insurance and, for an inherited home, holding costs and each heir’s share.">
+<meta property="og:description" content="Estimate what you keep from a Central Florida home sale: commission, the state deed tax, title insurance and closing fees, then your mortgage payoff, prorated taxes and credits.">
 <meta property="og:url" content="https://crawfordliving.com/sell-net-proceeds.html">
 <meta property="og:image" content="https://crawfordliving.com/assets/net-proceeds-entry.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -108,73 +108,105 @@
 </script>
 
 <main id="main">
-<main id="main">
 
 <section class="pv-intro has-ph">
   <div class="shell">
     <div>
     <p class="g-crumb"><a href="sell.html">Selling</a> &nbsp;/&nbsp; What you&rsquo;ll walk away with</p>
     <h1>What you&rsquo;ll walk away with</h1>
-    <p class="g-lede">The sale price is the headline. This shows the number that reaches your bank account, using Florida&rsquo;s actual closing costs. Change any figure; it updates as you type.</p>
+    <p class="g-lede">The sale price is the headline. This shows the number that reaches your bank account, using Florida&rsquo;s set rates and typical closing fees in your county.</p>
     </div>
     <figure class="pv-ph"><img src="assets/net-proceeds-entry.webp" alt="The front entry of a white stucco Florida home at dusk, with a wood door, glass side panels and lit palms" width="1300" height="971" fetchpriority="high" decoding="async"></figure>
   </div>
 </section>
-<section class="g-sec tight">
+<section class="g-sec tight" id="register">
+  <div class="shell g-write">
+    <div>
+      <span class="g-kick">Before you start</span>
+      <h2 class="g-h">Tell us who the estimate is&nbsp;for.</h2>
+      <p>Your name, phone and email open the calculator on this page. Then enter your price, county and mortgage balance to see:</p>
+      <ul class="np-gets">
+        <li><strong>Your selling costs.</strong> Commission, the state deed tax, title insurance and closing fees, and getting the home ready.</li>
+        <li><strong>What else comes out.</strong> Your mortgage payoff, prorated property taxes and any credits to the buyer.</li>
+        <li><strong>Your estimated net.</strong> What&rsquo;s left for you at closing.</li>
+      </ul>
+      <p>Prefer to talk it through? Call or text <a href="tel:+13214885542">321-488-5542</a>.</p>
+    </div>
+    <div class="formbox" id="np-form">
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/form/VtMCQRpnC29Sj4KtPZBf"
+        style="width:100%;height:100%;border:none;border-radius:8px"
+        id="inline-VtMCQRpnC29Sj4KtPZBf"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="Website — Net Calculator"
+        data-height="760"
+        data-layout-iframe-id="inline-VtMCQRpnC29Sj4KtPZBf"
+        data-form-id="VtMCQRpnC29Sj4KtPZBf"
+        data-cookie-consent="true"
+        data-cookie-consent-provider="auto"
+        title="Open the calculator: name, phone and email"
+      >
+      </iframe>
+      <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+      <p class="np-consent">By submitting the form, you agree that Crawford Living Realty, LLC may email you at the contact details provided about your inquiry, including follow-up and updates. Texts are sent only if you check the box.</p>
+      <noscript><p>The calculator uses JavaScript. Call or text 321-488-5542 for an estimate.</p></noscript>
+    </div>
+  </div>
+</section>
+<section class="g-sec tight" id="calculator" tabindex="-1" hidden>
   <div class="shell">
     <div class="np">
       <div class="np-in">
-        <label class="np-toggle"><input type="checkbox" id="estate" checked><span>This is an inherited home<small>Adds the costs of holding the house until closing, and splits the result among heirs.</small></span></label>
-        <p class="np-sub">The sale</p>
-        <div class="np-row"><label for="price">Expected sale price<small>From recent nearby sales, not an online estimate</small></label><div class="np-f"><span class="u">$</span><input id="price" inputmode="decimal" value="400,000"></div></div><div class="np-row"><label for="loan">Mortgage or loans to pay off<small>Zero if the home is paid off</small></label><div class="np-f"><span class="u">$</span><input id="loan" inputmode="decimal" value="150,000"></div></div><div class="np-row"><label for="fee">Brokerage fees<small>Whatever you agree to; every fee is negotiable</small></label><div class="np-f pct"><span class="u">%</span><input id="fee" inputmode="decimal" value="5"></div></div><div class="np-row"><label for="repairs">Repairs or credits to the buyer<small>After the inspection</small></label><div class="np-f"><span class="u">$</span><input id="repairs" inputmode="decimal" value="1,500"></div></div><div class="np-row"><label for="tax">Last year&rsquo;s property tax bill<small>Credited to the buyer; assumes a mid-year closing</small></label><div class="np-f"><span class="u">$</span><input id="tax" inputmode="decimal" value="5,600"></div></div><div class="np-row"><label for="hoa">HOA or condo charges<small>Estoppel letter, dues owed</small></label><div class="np-f"><span class="u">$</span><input id="hoa" inputmode="decimal" value="0"></div></div>
-        <div class="np-estate on" id="estate-rows">
-          <p class="np-sub">Holding the house</p>
-          <div class="np-row"><label for="months">Months until closing<small>Typical estates: 3 to 6 months</small></label><div class="np-f"><span class="u">#</span><input id="months" inputmode="decimal" value="4"></div></div><div class="np-row"><label for="hold">Monthly costs while you hold it<small>Insurance, utilities, lawn, upkeep</small></label><div class="np-f"><span class="u">$</span><input id="hold" inputmode="decimal" value="650"></div></div><div class="np-row"><label for="clean">Clean-out and repairs before listing<small>Belongings, haul-away, paint, small fixes</small></label><div class="np-f"><span class="u">$</span><input id="clean" inputmode="decimal" value="3,000"></div></div><div class="np-row"><label for="heirs">Number of heirs sharing<small>Only if the estate is split equally</small></label><div class="np-f"><span class="u">#</span><input id="heirs" inputmode="decimal" value="3"></div></div>
+        <p class="np-sub" style="margin-top:0">The sale</p>
+        <div class="np-row"><label for="price">Expected sale price<small>From recent nearby sales, not an online estimate</small></label><div class="np-f"><span class="u">$</span><input id="price" inputmode="decimal" value="400,000"></div></div>
+        <div class="np-row"><label for="county">County<small>Sets the typical title company fees</small></label><div class="np-f np-s"><select id="county"><option value="Orange">Orange</option><option value="Seminole">Seminole</option><option value="Osceola">Osceola</option><option value="Lake">Lake</option><option value="Volusia">Volusia</option></select></div></div>
+        <div class="np-row"><label for="closing">Closing date<small>A best guess is fine; it sets the property tax split</small></label><div class="np-f np-s"><input id="closing" type="date"></div></div>
+        <p class="np-sub">Selling costs</p>
+        <div class="np-row"><label for="fee">Total commission<small>Whatever you agree to; every fee is negotiable</small></label><div class="np-f pct"><span class="u">%</span><input id="fee" inputmode="decimal" value="5"></div></div>
+        <div class="np-row"><label for="titleby">Who pays for the owner&rsquo;s title policy<small>Set by the contract. In Orange, Seminole and Osceola the seller customarily pays</small></label><div class="np-f np-s"><select id="titleby"><option value="seller">Seller</option><option value="buyer">Buyer</option><option value="split">Split evenly</option></select></div></div>
+        <div class="np-row"><label for="ready">Getting the home ready<small>Repairs, paint, cleaning, landscaping</small></label><div class="np-f"><span class="u">$</span><input id="ready" inputmode="decimal" value="0"></div></div>
+        <p class="np-sub">Payoffs, taxes and credits</p>
+        <div class="np-row"><label for="loan">Mortgage and other loans to pay off<small>Zero if the home is paid off</small></label><div class="np-f"><span class="u">$</span><input id="loan" inputmode="decimal" value="0"></div></div>
+        <div class="np-row"><label for="tax">Yearly property tax bill<small>From your county tax collector</small></label><div class="np-f"><span class="u">$</span><input id="tax" inputmode="decimal" value="0"></div></div>
+        <div class="np-row"><label for="paid"><span id="paid-q">Has the latest tax bill been paid?</span><small>Your lender may pay it from escrow</small></label><div class="np-f np-s"><select id="paid"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></div></div>
+        <div class="np-row"><label for="credits">Credits to the buyer<small>Closing cost help or repair credits</small></label><div class="np-f"><span class="u">$</span><input id="credits" inputmode="decimal" value="0"></div></div>
+        <label class="np-toggle np-gap"><input type="checkbox" id="assoc"><span>The home is in an HOA or condo association</span></label>
+        <div class="np-estate" id="assoc-rows">
+          <div class="np-row"><label for="estoppel">Estoppel letter<small>State law caps a standard request at $299</small></label><div class="np-f"><span class="u">$</span><input id="estoppel" inputmode="decimal" value="299"></div></div>
+          <div class="np-row"><label for="dues">Dues or assessments owed<small>Zero if you&rsquo;re current</small></label><div class="np-f"><span class="u">$</span><input id="dues" inputmode="decimal" value="0"></div></div>
+        </div>
+        <label class="np-toggle np-gap"><input type="checkbox" id="estate"><span>This is an inherited home<small>Adds the cost of holding the home until closing, and splits the result among heirs.</small></span></label>
+        <div class="np-estate" id="estate-rows">
+          <div class="np-row"><label for="months">Months until closing<small>From today to the closing table</small></label><div class="np-f"><span class="u">#</span><input id="months" inputmode="decimal" value="4"></div></div>
+          <div class="np-row"><label for="hold">Monthly costs while you hold it<small>Insurance, utilities, lawn, upkeep</small></label><div class="np-f"><span class="u">$</span><input id="hold" inputmode="decimal" value="650"></div></div>
+          <div class="np-row"><label for="heirs">Number of heirs sharing<small>Only if the estate is split equally</small></label><div class="np-f"><span class="u">#</span><input id="heirs" inputmode="decimal" value="1"></div></div>
         </div>
       </div>
-      <div class="np-out" aria-live="polite">
-        <span class="g-kick">Estimated cash at closing</span>
-        <p class="np-big" id="net">$0</p>
+      <div class="np-out">
+        <span class="g-kick">Your estimated net</span>
+        <p class="np-big" id="net" aria-live="polite">$0</p>
         <p class="np-each" id="each"></p>
-        <ul class="np-lines" id="lines"></ul>
-        <a class="g-btn" href="#talk">Get a written net sheet for my home <span aria-hidden="true">&rarr;</span></a>
-        <p class="fine">An estimate, not a guarantee. Doc stamps at $0.70 per $100; owner&rsquo;s title policy at Florida&rsquo;s set rates, assuming the seller pays it, as is customary in Orange, Seminole and Osceola (who pays is negotiable). Title company fees estimated at $900. Estate attorney and personal representative fees are paid by the estate and aren&rsquo;t shown; ask your attorney.</p>
+        <div id="lines"></div>
+        <p class="np-note" id="note" hidden></p>
+        <a class="g-btn" href="book.html">Book a call with Mike <span aria-hidden="true">&rarr;</span></a>
+        <p class="fine">Estimate only, not a guarantee or a closing statement. Title company fees are typical figures for the county, not a quote, and assume the seller pays them. Loan interest to the payoff date, special assessments and income taxes aren&rsquo;t included. Attorney and personal representative fees for an estate aren&rsquo;t shown either. Your title company provides the final figures.</p>
       </div>
     </div>
   </div>
 </section>
 
   <section class="g-sec g-dark" id="talk">
-    <div class="shell g-write">
-      <div>
-        <span class="g-kick">Want your real number?</span>
-        <h2 class="g-h">Get a written net sheet for your&nbsp;home.</h2>
-        <p>Send the address and your rough mortgage balance. I&rsquo;ll price the home from current sales and send a written net sheet with your actual title and tax figures, with a personal follow-up.</p>
-        <p style="margin-top:1.6rem"><a class="g-btn ghost" style="color:#F6F1EA;border-color:rgba(246,241,234,.6)" href="tel:+13214885542">Call or text 321-488-5542</a></p>
-      </div>
-      <div class="formbox">
-        <iframe
-            src="https://api.leadconnectorhq.com/widget/form/OymsQW4CRVDhWETLdwKb"
-            style="width:100%;height:100%;border:none;border-radius:8px"
-            id="inline-OymsQW4CRVDhWETLdwKb"
-            data-layout="{'id':'INLINE'}"
-            data-trigger-type="alwaysShow"
-            data-trigger-value=""
-            data-activation-type="alwaysActivated"
-            data-activation-value=""
-            data-deactivation-type="neverDeactivate"
-            data-deactivation-value=""
-            data-form-name="Website — Sell Page"
-            data-height="1419"
-            data-layout-iframe-id="inline-OymsQW4CRVDhWETLdwKb"
-            data-form-id="OymsQW4CRVDhWETLdwKb"
-            data-cookie-consent="true"
-            data-cookie-consent-provider="auto"
-            title="Website — Sell Page"
-        >
-        </iframe>
-        <script src="https://link.msgsndr.com/js/form_embed.js"></script>
-      </div>
+    <div class="shell">
+      <span class="g-kick">Want your real number?</span>
+      <h2 class="g-h">Get a written net sheet for your&nbsp;home.</h2>
+      <p>An estimate is only as good as its sale price. On a call, we go over recent sales near your home, then follow up with a net sheet in writing.</p>
+      <p style="margin-top:1.6rem"><a class="g-btn" style="background:#F6F1EA;color:var(--ink)" href="book.html">Book a call <span aria-hidden="true">&rarr;</span></a> <a class="g-btn ghost" style="color:#F6F1EA;border-color:rgba(246,241,234,.6)" href="tel:+13214885542">Call or text 321-488-5542</a></p>
     </div>
   </section>
 </main>
@@ -207,29 +239,50 @@
     </div>
   </div>
 </footer>
+<script src="assets/net-calc.js"></script>
 <script>
 (function(){
-function v(id){var e=document.getElementById(id);return parseFloat((e.value||'0').replace(/[^0-9.]/g,''))||0}
-function m(n){return (n<0?'−$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US')}
-function title(p){var t=Math.min(p,1e5)*5.75/1000;if(p>1e5)t+=(Math.min(p,1e6)-1e5)*5/1000;if(p>1e6)t+=(Math.min(p,5e6)-1e6)*2.5/1000;return t}
-var shown=null,raf=0,calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,netEl=document.getElementById('net');
-function roll(to){
- if(shown===null||calm){shown=to;netEl.textContent=m(to);return}
- var from=shown,t0=null;cancelAnimationFrame(raf);
- (function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/450,1),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;netEl.textContent=m(shown);if(k<1)raf=requestAnimationFrame(step)})(performance.now());
+var $=function(id){return document.getElementById(id)},KEY='cl_net_calc';
+function v(id){return parseFloat(($(id).value||'0').replace(/[^0-9.]/g,''))||0}
+function m(n){return (n<0?'\u2212$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US')}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var now=new Date(),billYear=clNet.billYear(iso(now));
+$('closing').value=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()+60));
+$('paid-q').textContent='Has the '+billYear+' tax bill been paid?';
+if(/[?&]estate=1/.test(location.search))$('estate').checked=true;
+
+function block(title,rows,total){
+ return '<p class="np-h">'+title+'</p><ul class="np-lines">'+rows.filter(function(r){return r[1]||r[2]}).map(function(r){return '<li><span>'+r[0]+'</span><b>'+m(r[1])+'</b></li>'}).join('')+'<li class="t"><span>Total</span><b>'+m(total)+'</b></li></ul>';
 }
-var est=document.getElementById('estate'),rows=document.getElementById('estate-rows');
 function calc(){
- var p=v('price'),on=est.checked;rows.classList.toggle('on',on);
- var L=[['Sale price',p],['Loan payoff',-v('loan')],['Brokerage fees',-p*v('fee')/100],['Doc stamps',-p*.007],['Owner’s title policy',-title(p)],['Title company fees',-900],['Property taxes (mid-year closing)',-v('tax')*.5],['HOA and repairs',-(v('hoa')+v('repairs'))]];
- if(on){L.push(['Holding costs ('+v('months')+' mo)',-v('months')*v('hold')]);L.push(['Clean-out and repairs',-v('clean')])}
- var net=L.reduce(function(a,b){return a+b[1]},0);
- roll(net);
- var h=v('heirs');document.getElementById('each').textContent=on&&h>1?'About '+m(net/h)+' each, split '+h+' ways':'';
- document.getElementById('lines').innerHTML=L.map(function(x){return '<li><span>'+x[0]+'</span><b>'+m(x[1])+'</b></li>'}).join('');
+ var as=$('assoc').checked,es=$('estate').checked;
+ $('assoc-rows').classList.toggle('on',as);$('estate-rows').classList.toggle('on',es);
+ var tax=v('tax'),r=clNet.netSheet({price:v('price'),county:$('county').value,closing:$('closing').value,commissionPct:v('fee'),titlePaidBy:$('titleby').value,ready:v('ready'),loan:v('loan'),tax:tax,lastBillYear:billYear,billPaid:$('paid').value,credits:v('credits'),estoppel:as?v('estoppel'):0,dues:as?v('dues'):0,holding:es?v('months')*v('hold'):0});
+ var c=r.costs,o=r.other;
+ $('net').textContent=m(r.net);
+ var h=v('heirs');$('each').textContent=es&&h>1?'About '+m(r.net/h)+' each, split '+h+' ways':'';
+ $('lines').innerHTML='<ul class="np-lines"><li><span>Sale price</span><b>'+m(r.price)+'</b></li></ul>'+
+  block('Selling costs',[['Commission',c.commission,1],['State deed tax',c.deedTax,1],['Owner\u2019s title policy',c.title,1],['Title company and recording fees',c.closingFees,1],['Association estoppel letter',c.estoppel],['Getting the home ready',c.ready,1],['Holding costs',c.holding]],r.totalCosts)+
+  block('Payoffs, taxes and credits',[['Mortgage and loan payoff',o.loan,1],[o.taxProration<0?'Property tax credit from the buyer':'Prorated property taxes',o.taxProration,1],[billYear+' tax bill',o.priorTax],['Association dues owed',o.dues],['Credits to the buyer',o.credits,1]],r.totalOther);
+ var n={date:'Enter a closing date to include property taxes.',tax:'Property taxes aren\u2019t included yet. Enter your yearly bill to add them.','prior-unknown':'If the '+billYear+' tax bill is still unpaid at closing, it comes out of your proceeds too: about '+m(tax)+'.','prior-late':'An unpaid '+billYear+' bill is past due from April 1 and adds interest. Your county tax collector has the exact amount, which isn\u2019t included here.'}[r.taxNote]||'';
+ $('note').textContent=n;$('note').hidden=!n;
 }
-document.querySelectorAll('.np input').forEach(function(e){e.addEventListener('input',calc)});
+document.querySelectorAll('.np input,.np select').forEach(function(e){e.addEventListener('input',calc)});
 calc();
+
+/* The calculator opens once the registration form is submitted, and stays open in this
+   browser for 90 days. The form (GoHighLevel) posts "set-sticky-contacts" when submitted. */
+function open(move){
+ $('register').hidden=true;$('calculator').hidden=false;
+ if(move){$('calculator').scrollIntoView({block:'start'});$('calculator').focus({preventScroll:true})}
+}
+window.clOpenCalculator=function(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}open(true)};
+var seen=0;try{seen=+localStorage.getItem(KEY)||0}catch(e){}
+if(Date.now()-seen<90*864e5)open(false);
+window.addEventListener('message',function(e){
+ var f=$('np-form').querySelector('iframe');
+ if(f&&e.source===f.contentWindow&&Array.isArray(e.data)&&e.data[0]==='set-sticky-contacts')window.clOpenCalculator();
+});
 })();
 </script>
 <script>
