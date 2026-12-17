@@ -67,7 +67,19 @@
     var a = sum(costs), b = sum(other);
     return { price: price, costs: costs, other: other, totalCosts: a, totalOther: b, net: r2(price - a - b), taxNote: t.note };
   }
-  var api = { netSheet: netSheet, billYear: billYear, validDate: validDate, FEES: FEES };
+  /* Amendment 3 (HJR 1F, 2026; Art. VII s. 6): the homestead exemption for non-school taxes
+     rises to $150,000 for 2027 and $250,000 for 2028. A closing in a year whose bill isn't
+     out yet is prorated from the last bill, so the split can change. We flag it and don't
+     guess: the new year's tax rates aren't set until fall. Returns a note code or ''. */
+  function homesteadNote(closing, lastYear, homestead, inherited) {
+    if (!validDate(closing) || homestead === 'no') return '';
+    var y = +closing.slice(0, 4);
+    if (y <= lastYear) return '';
+    if (inherited) return 'inherited';
+    if (y !== 2027 && y !== 2028) return '';
+    return homestead === 'yes' ? 'lower' : 'maybe';
+  }
+  var api = { homesteadNote: homesteadNote, netSheet: netSheet, billYear: billYear, validDate: validDate, FEES: FEES };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.clNet = api;
 })(typeof window === 'undefined' ? globalThis : window);

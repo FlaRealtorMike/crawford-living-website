@@ -175,6 +175,7 @@
         <div class="np-row"><label for="loan">Mortgage and other loans to pay off<small>Zero if the home is paid off</small></label><div class="np-f"><span class="u">$</span><input id="loan" inputmode="decimal" value="0"></div></div>
         <div class="np-row"><label for="tax">Yearly property tax bill<small>From your county tax collector</small></label><div class="np-f"><span class="u">$</span><input id="tax" inputmode="decimal" value="0"></div></div>
         <div class="np-row"><label for="paid"><span id="paid-q">Has the latest tax bill been paid?</span><small>Your lender may pay it from escrow</small></label><div class="np-f np-s"><select id="paid"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></div></div>
+        <div class="np-row"><label for="hs">Does the home have a homestead exemption?<small>It&rsquo;s listed on the tax bill</small></label><div class="np-f np-s"><select id="hs"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></div></div>
         <div class="np-row"><label for="credits">Credits to the buyer<small>Closing cost help or repair credits</small></label><div class="np-f"><span class="u">$</span><input id="credits" inputmode="decimal" value="0"></div></div>
         <label class="np-toggle np-gap"><input type="checkbox" id="assoc"><span>The home is in an HOA or condo association</span></label>
         <div class="np-estate" id="assoc-rows">
@@ -193,7 +194,7 @@
         <p class="np-big" id="net" aria-live="polite">$0</p>
         <p class="np-each" id="each"></p>
         <div id="lines"></div>
-        <p class="np-note" id="note" hidden></p>
+        <div class="np-note" id="note" hidden></div>
         <a class="g-btn" href="book.html">Book a call with Mike <span aria-hidden="true">&rarr;</span></a>
         <p class="fine">Estimate only, not a guarantee or a closing statement. Title company fees are typical figures for the county, not a quote, and assume the seller pays them. Loan interest to the payoff date, special assessments and income taxes aren&rsquo;t included. Attorney and personal representative fees for an estate aren&rsquo;t shown either. Your title company provides the final figures.</p>
       </div>
@@ -265,7 +266,12 @@ function calc(){
   block('Selling costs',[['Commission',c.commission,1],['State deed tax',c.deedTax,1],['Owner\u2019s title policy',c.title,1],['Title company and recording fees',c.closingFees,1],['Association estoppel letter',c.estoppel],['Getting the home ready',c.ready,1],['Holding costs',c.holding]],r.totalCosts)+
   block('Payoffs, taxes and credits',[['Mortgage and loan payoff',o.loan,1],[o.taxProration<0?'Property tax credit from the buyer':'Prorated property taxes',o.taxProration,1],[billYear+' tax bill',o.priorTax],['Association dues owed',o.dues],['Credits to the buyer',o.credits,1]],r.totalOther);
  var n={date:'Enter a closing date to include property taxes.',tax:'Property taxes aren\u2019t included yet. Enter your yearly bill to add them.','prior-unknown':'If the '+billYear+' tax bill is still unpaid at closing, it comes out of your proceeds too: about '+m(tax)+'.','prior-late':'An unpaid '+billYear+' bill is past due from April 1 and adds interest. Your county tax collector has the exact amount, which isn\u2019t included here.'}[r.taxNote]||'';
- $('note').textContent=n;$('note').hidden=!n;
+ var y=$('closing').value.slice(0,4),h3=tax?clNet.homesteadNote($('closing').value,billYear,$('hs').value,es):'';
+ var rise='Florida\u2019s homestead exemption goes up for '+y+'. ',adj=' The '+y+' tax rates aren\u2019t set until fall, and the standard Florida contract lets either side ask to adjust the split once the bill arrives.';
+ var hn={lower:rise+'This estimate uses the yearly bill you entered, so your share of the '+y+' taxes may come out lower.'+adj,
+  maybe:rise+'If the home has the exemption, your share of the '+y+' taxes may come out lower than shown.'+adj,
+  inherited:'A homestead exemption usually ends the year after the owner\u2019s death, unless a surviving spouse or someone else living there qualifies. If it has ended, the '+y+' bill could be higher than the one you entered. Your county property appraiser can tell you.'}[h3]||'';
+ $('note').innerHTML=[n,hn].filter(Boolean).map(function(t){return '<p>'+t+'</p>'}).join('');$('note').hidden=!(n||hn);
 }
 document.querySelectorAll('.np input,.np select').forEach(function(e){e.addEventListener('input',calc)});
 calc();
