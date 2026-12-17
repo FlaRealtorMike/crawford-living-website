@@ -20,12 +20,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seller Net Proceeds Calculator for Florida | Crawford Living</title>
-<meta name="description" content="See what you will walk away with after selling a home in Central Florida: mortgage payoff, brokerage fees, doc stamps, title insurance and, for an inherited home, holding costs and each heir’s share.">
+<meta name="description" content="See your net before commission from a Central Florida home sale: mortgage payoff, doc stamps, title insurance and, for an inherited home, holding costs and each heir’s share.">
 <link rel="canonical" href="https://crawfordliving.com/sell-net-proceeds.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crawford Living">
 <meta property="og:title" content="Seller Net Proceeds Calculator for Florida | Crawford Living">
-<meta property="og:description" content="See what you will walk away with after selling a home in Central Florida: mortgage payoff, brokerage fees, doc stamps, title insurance and, for an inherited home, holding costs and each heir’s share.">
+<meta property="og:description" content="See your net before commission from a Central Florida home sale: mortgage payoff, doc stamps, title insurance and, for an inherited home, holding costs and each heir’s share.">
 <meta property="og:url" content="https://crawfordliving.com/sell-net-proceeds.html">
 <meta property="og:image" content="https://crawfordliving.com/assets/net-proceeds-entry.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@
     <div>
     <p class="g-crumb"><a href="sell.html">Selling</a> &nbsp;/&nbsp; What you&rsquo;ll walk away with</p>
     <h1>What you&rsquo;ll walk away with</h1>
-    <p class="g-lede">The sale price is the headline. This shows the number that reaches your bank account, using Florida&rsquo;s actual closing costs. Change any figure; it updates as you type.</p>
+    <p class="g-lede">The sale price is the headline. This shows what&rsquo;s left before commission, using Florida&rsquo;s actual closing costs. Change any figure; it updates as you type.</p>
     </div>
     <figure class="pv-ph"><img src="assets/net-proceeds-entry.webp" alt="The front entry of a white stucco Florida home at dusk, with a wood door, glass side panels and lit palms" width="1300" height="971" fetchpriority="high" decoding="async"></figure>
   </div>
@@ -126,19 +126,20 @@
       <div class="np-in">
         <label class="np-toggle"><input type="checkbox" id="estate" checked><span>This is an inherited home<small>Adds the costs of holding the house until closing, and splits the result among heirs.</small></span></label>
         <p class="np-sub">The sale</p>
-        <div class="np-row"><label for="price">Expected sale price<small>From recent nearby sales, not an online estimate</small></label><div class="np-f"><span class="u">$</span><input id="price" inputmode="decimal" value="400,000"></div></div><div class="np-row"><label for="loan">Mortgage or loans to pay off<small>Zero if the home is paid off</small></label><div class="np-f"><span class="u">$</span><input id="loan" inputmode="decimal" value="150,000"></div></div><div class="np-row"><label for="fee">Brokerage fees<small>Whatever you agree to; every fee is negotiable</small></label><div class="np-f pct"><span class="u">%</span><input id="fee" inputmode="decimal" value="5"></div></div><div class="np-row"><label for="repairs">Repairs or credits to the buyer<small>After the inspection</small></label><div class="np-f"><span class="u">$</span><input id="repairs" inputmode="decimal" value="1,500"></div></div><div class="np-row"><label for="tax">Last year&rsquo;s property tax bill<small>Credited to the buyer; assumes a mid-year closing</small></label><div class="np-f"><span class="u">$</span><input id="tax" inputmode="decimal" value="5,600"></div></div><div class="np-row"><label for="hoa">HOA or condo charges<small>Estoppel letter, dues owed</small></label><div class="np-f"><span class="u">$</span><input id="hoa" inputmode="decimal" value="0"></div></div>
+        <div class="np-row"><label for="price">Expected sale price<small>From recent nearby sales, not an online estimate</small></label><div class="np-f"><span class="u">$</span><input id="price" inputmode="decimal" value="400,000"></div></div><div class="np-row"><label for="loan">Mortgage or loans to pay off<small>Zero if the home is paid off</small></label><div class="np-f"><span class="u">$</span><input id="loan" inputmode="decimal" value="150,000"></div></div><div class="np-row"><label for="repairs">Repairs or credits to the buyer<small>After the inspection</small></label><div class="np-f"><span class="u">$</span><input id="repairs" inputmode="decimal" value="1,500"></div></div><div class="np-row"><label for="tax">Last year&rsquo;s property tax bill<small>Credited to the buyer; assumes a mid-year closing</small></label><div class="np-f"><span class="u">$</span><input id="tax" inputmode="decimal" value="5,600"></div></div><div class="np-row"><label for="hoa">HOA or condo charges<small>Estoppel letter, dues owed</small></label><div class="np-f"><span class="u">$</span><input id="hoa" inputmode="decimal" value="0"></div></div>
         <div class="np-estate on" id="estate-rows">
           <p class="np-sub">Holding the house</p>
           <div class="np-row"><label for="months">Months until closing<small>Typical estates: 3 to 6 months</small></label><div class="np-f"><span class="u">#</span><input id="months" inputmode="decimal" value="4"></div></div><div class="np-row"><label for="hold">Monthly costs while you hold it<small>Insurance, utilities, lawn, upkeep</small></label><div class="np-f"><span class="u">$</span><input id="hold" inputmode="decimal" value="650"></div></div><div class="np-row"><label for="clean">Clean-out and repairs before listing<small>Belongings, haul-away, paint, small fixes</small></label><div class="np-f"><span class="u">$</span><input id="clean" inputmode="decimal" value="3,000"></div></div><div class="np-row"><label for="heirs">Number of heirs sharing<small>Only if the estate is split equally</small></label><div class="np-f"><span class="u">#</span><input id="heirs" inputmode="decimal" value="3"></div></div>
         </div>
       </div>
       <div class="np-out" aria-live="polite">
-        <span class="g-kick">Estimated cash at closing</span>
+        <span class="g-kick">Net before commission</span>
         <p class="np-big" id="net">$0</p>
+        <p style="font-size:.98rem;line-height:1.5;color:#E9E2D6;margin:.6rem 0 .8rem;max-width:none">We offer more than one level of marketing service, each with its own commission. On a short call, we&rsquo;ll walk through them so you can choose what fits your home and goals.</p>
         <p class="np-each" id="each"></p>
         <ul class="np-lines" id="lines"></ul>
         <a class="g-btn" href="#talk">Get a written net sheet for my home <span aria-hidden="true">&rarr;</span></a>
-        <p class="fine">An estimate, not a guarantee. Doc stamps at $0.70 per $100; owner&rsquo;s title policy at Florida&rsquo;s set rates, assuming the seller pays it, as is customary in Orange, Seminole and Osceola (who pays is negotiable). Title company fees estimated at $900. Estate attorney and personal representative fees are paid by the estate and aren&rsquo;t shown; ask your attorney.</p>
+        <p class="fine">An estimate, not a guarantee. Commission isn&rsquo;t included. Doc stamps at $0.70 per $100; owner&rsquo;s title policy at Florida&rsquo;s set rates, assuming the seller pays it, as is customary in Orange, Seminole and Osceola (who pays is negotiable). Title company fees estimated at $900. Estate attorney and personal representative fees are paid by the estate and aren&rsquo;t shown; ask your attorney.</p>
       </div>
     </div>
   </div>
@@ -221,11 +222,11 @@ function roll(to){
 var est=document.getElementById('estate'),rows=document.getElementById('estate-rows');
 function calc(){
  var p=v('price'),on=est.checked;rows.classList.toggle('on',on);
- var L=[['Sale price',p],['Loan payoff',-v('loan')],['Brokerage fees',-p*v('fee')/100],['Doc stamps',-p*.007],['Owner’s title policy',-title(p)],['Title company fees',-900],['Property taxes (mid-year closing)',-v('tax')*.5],['HOA and repairs',-(v('hoa')+v('repairs'))]];
+ var L=[['Sale price',p],['Loan payoff',-v('loan')],['Doc stamps',-p*.007],['Owner’s title policy',-title(p)],['Title company fees',-900],['Property taxes (mid-year closing)',-v('tax')*.5],['HOA and repairs',-(v('hoa')+v('repairs'))]];
  if(on){L.push(['Holding costs ('+v('months')+' mo)',-v('months')*v('hold')]);L.push(['Clean-out and repairs',-v('clean')])}
  var net=L.reduce(function(a,b){return a+b[1]},0);
  roll(net);
- var h=v('heirs');document.getElementById('each').textContent=on&&h>1?'About '+m(net/h)+' each, split '+h+' ways':'';
+ var h=v('heirs');document.getElementById('each').textContent=on&&h>1?'About '+m(net/h)+' each before commission, split '+h+' ways':'';
  document.getElementById('lines').innerHTML=L.map(function(x){return '<li><span>'+x[0]+'</span><b>'+m(x[1])+'</b></li>'}).join('');
 }
 document.querySelectorAll('.np input').forEach(function(e){e.addEventListener('input',calc)});
