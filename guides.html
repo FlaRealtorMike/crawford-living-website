@@ -20,12 +20,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Guides for Orlando Buyers, Sellers and Families | Crawford Living</title>
-<meta name="description" content="Three free guides from Crawford Living Realty: the Orlando Relocation &amp; Home Buying Guide, a Florida seller net sheet, and an inherited home checklist.">
+<meta name="description" content="Four free guides from Crawford Living Realty: the Orlando Relocation &amp; Home Buying Guide, a seller's guide, a Florida seller net sheet, and an inherited home checklist.">
 <link rel="canonical" href="https://crawfordliving.com/guides.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crawford Living">
 <meta property="og:title" content="Free Guides for Orlando Buyers, Sellers and Families | Crawford Living">
-<meta property="og:description" content="Three free guides from Crawford Living Realty: the Orlando Relocation &amp; Home Buying Guide, a Florida seller net sheet, and an inherited home checklist.">
+<meta property="og:description" content="Four free guides from Crawford Living Realty: the Orlando Relocation &amp; Home Buying Guide, a seller's guide, a Florida seller net sheet, and an inherited home checklist.">
 <meta property="og:url" content="https://crawfordliving.com/guides.html">
 <meta property="og:image" content="https://crawfordliving.com/assets/mike-crawford.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -35,7 +35,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/crawford.css">
 <style>
-.guide-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.25rem}
+.guide-picks{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:.25rem}
 .guide-pick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:.6rem;padding:1.4rem 1.3rem 1.2rem;background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r);box-shadow:var(--lift);transition:box-shadow .2s var(--ease),transform .2s var(--ease),border-color .2s var(--ease)}
 .guide-pick:hover{box-shadow:var(--lift-lg);transform:translateY(-2px)}
 .guide-pick:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -96,7 +96,7 @@
       <div>
         <p class="kicker">Free guides</p>
         <h1 class="display">The numbers and next steps, on paper.</h1>
-        <p class="standfirst">Three free guides, one for each situation. Choose yours below and we&rsquo;ll email it to you.</p>
+        <p class="standfirst">Four free guides, one for each situation. Choose yours below and we&rsquo;ll email it to you.</p>
       </div>
     </div>
   </div>
@@ -111,6 +111,12 @@
             <span class="guide-pick-tag">Free guide &middot; Moving to Orlando</span>
             <span class="guide-pick-title">The Orlando Relocation &amp; Home Buying Guide</span>
             <span class="guide-pick-body">The neighborhoods, the true cost of owning, property taxes and the 2027 homestead change, and the buying steps from out of state.</span>
+            <span class="guide-pick-cta"><span class="when-off">Choose this guide &rarr;</span><span class="when-on">&#10003; Selected</span></span>
+          </button>
+          <button type="button" class="guide-pick" role="radio" aria-checked="false" data-guide="A Different Way to Sell Your Home" data-slug="seller-guide">
+            <span class="guide-pick-tag">Free guide &middot; Selling a home</span>
+            <span class="guide-pick-title">A Different Way to Sell Your Home</span>
+            <span class="guide-pick-body">Our seller&rsquo;s guide: timing, how the price is set, what buyers respond to, what it costs to sell, and how the sale is run.</span>
             <span class="guide-pick-cta"><span class="when-off">Choose this guide &rarr;</span><span class="when-on">&#10003; Selected</span></span>
           </button>
           <button type="button" class="guide-pick" role="radio" aria-checked="false" data-guide="Seller Net Sheet" data-slug="seller">
@@ -163,7 +169,7 @@
           // The form loads once, after a guide is chosen, with that guide pre-filled in its
           // free_guide radio. Reloading the form after that makes GoHighLevel show an
           // "unfinished submission" popup, so later card clicks only update the heading.
-          // ?guide=relocation|seller|inherited pre-selects a card (for video links).
+          // ?guide=relocation|seller-guide|seller|inherited pre-selects a card (for video links).
           var q=new URLSearchParams(location.search), v=(q.get('video')||'website').replace(/[^a-z0-9-]/gi,'').slice(0,60);
           var f=document.getElementById('inline-FGghRMb4j3Zx0tnGgMdQ');
           if(!f)return;
