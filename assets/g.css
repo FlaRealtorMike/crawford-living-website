@@ -48,6 +48,8 @@ body{background:var(--linen)}
 .g-card h3 span{transition:transform .3s}
 .g-card a:hover h3 span{transform:translateX(5px)}
 .g-card p{margin:0;color:var(--muted);font-size:1rem;line-height:1.55;max-width:34ch}
+.g-card a.g-card-extra{display:inline-block;margin-top:.85rem;font-weight:600;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+.g-card a.g-card-extra:hover{text-decoration:underline;text-underline-offset:4px}
 .g-more{max-width:none;margin:2.6rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(26,32,44,.18);font-size:.95rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
 .g-more a{color:var(--ink);font-weight:600;text-decoration:none;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
 .g-more a:hover{text-decoration:underline;text-underline-offset:4px}
